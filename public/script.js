@@ -6,6 +6,24 @@ document.addEventListener('DOMContentLoaded', () => {
     updateHeaderHeight();
     new ResizeObserver(updateHeaderHeight).observe(header);
 
+    // Keep every highlight visible on desktop and when JavaScript is unavailable.
+    document.querySelectorAll('.experience-highlights').forEach((list, index) => {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'experience-toggle';
+        list.id = `experience-highlights-${index}`;
+        toggle.setAttribute('aria-controls', list.id);
+        const role = list.parentElement.querySelector('h4, .experience-position').textContent;
+        const setExpanded = expanded => {
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.textContent = expanded ? 'Hide highlights' : `View highlights (${list.children.length})`;
+            toggle.setAttribute('aria-label', `${toggle.textContent} for ${role}`);
+        };
+        setExpanded(false);
+        toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+        list.before(toggle);
+    });
+
     const aboutButton = document.querySelector('.about-button');
     const aboutDialog = document.getElementById('aboutPopup');
     const photoDialog = document.getElementById('photoViewer');
