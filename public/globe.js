@@ -128,7 +128,6 @@ SOFTWARE.
     let visible = true;
     if (sphere) {
         const get = id => document.getElementById(id);
-        const cities = get('cities');
         const strip = get('strip');
         const featured = get('featured');
         const lightbox = get('lightbox');
@@ -146,8 +145,7 @@ SOFTWARE.
         function visit(index, fly = true) {
             selected = (index + locations.length) % locations.length;
             const place = locations[selected];
-            cities.selectedIndex = selected;
-            get('city').textContent = place.name.split(',')[0];
+            get('city').textContent = place.name;
             pins.forEach((pin,i) => pin.setAttribute('aria-pressed', String(i===selected)));
             strip.replaceChildren();
             place.photos.forEach((id,i) => {
@@ -168,7 +166,6 @@ SOFTWARE.
             redraw();
         }
         locations.forEach((place,index) => {
-            cities.add(new Option(place.name));
             const pin = document.createElement('button');
             pin.className = 'pin';
             pin.title = place.name;
@@ -181,19 +178,52 @@ SOFTWARE.
             pins.push(pin);
             sphere.append(pin);
         });
-        cities.onchange = () => visit(cities.selectedIndex);
-        get('prev').onclick = () => visit(selected-1);
-        get('next').onclick = () => visit(selected+1);
         get('feature').onclick = () => {
             get('large').src = source(current,true);
             get('large').alt = featured.alt;
             lightbox.showModal();
         };
+        lightbox.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            const photos = locations[selected].photos;
+            const direction = event.key === 'ArrowRight' ? 1 : -1;
+            showPhoto((photos.indexOf(current) + direction + photos.length) % photos.length);
+            get('large').src = source(current,true);
+            get('large').alt = featured.alt;
+        });
         get('close').onclick = () => lightbox.close();
         lightbox.onclick = event => { if (event.target === lightbox) lightbox.close(); };
+        const globePanel = sphere.closest('.globe-panel');
+        const globeToggle = globePanel.querySelector('.globe-toggle');
+        const mobile = matchMedia('(max-width: 760px)');
+        function setGlobeExpanded(expanded) {
+            globePanel.classList.toggle('is-expanded', expanded);
+            globeToggle.setAttribute('aria-expanded', String(expanded));
+            globeToggle.textContent = expanded ? 'Minimize globe' : 'Expand globe';
+        }
+        globeToggle.onclick = () => setGlobeExpanded(!globePanel.classList.contains('is-expanded'));
+
+        sphere.onkeydown = event => {
+            if (event.target !== sphere) return;
+            const turns = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] };
+            const turn = turns[event.key];
+            if (!turn) return;
+            event.preventDefault();
+            if (mobile.matches) setGlobeExpanded(true);
+            target = null;
+            lon += turn[0];
+            lat = clamp(lat + turn[1], -80, 80);
+            redraw();
+        };
+
         let drag;
         sphere.onpointerdown = event => {
             if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+            if (mobile.matches && !globePanel.classList.contains('is-expanded')) {
+                setGlobeExpanded(true);
+                return;
+            }
             target = null;
             drag = { x:event.clientX, y:event.clientY, lon, lat };
             sphere.setPointerCapture(event.pointerId);

@@ -1,4 +1,4 @@
-.atlas-top,.controls,.photo-line,.explorer { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.atlas-top,.photo-line,.explorer { display:flex; align-items:center; justify-content:space-between; gap:1rem }
 .intro-copy { container-type: inline-size; }
 .intro-name { display: flex; align-items: center; gap: 3%; }
 .intro-name h1 { font-size: min(16cqi, 5.5rem); }
@@ -12,6 +12,9 @@
 .atlas-top a { text-decoration:none }
 .explorer { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:clamp(1.5rem, 4vw, 4rem); padding:2rem 0; min-height:calc(100svh - 70px) }
 .explorer section { min-width:0 }
+.globe-panel { grid-column:1; grid-row:1 }
+.collection { grid-column:2; grid-row:1 }
+.atlas .globe-toggle { display:none }
 .sphere { position:relative; width:min(100%,385px); margin:auto; touch-action:none; cursor:grab; user-select:none }
 .sphere:active { cursor:grabbing }
 .hint { text-align:center }
@@ -21,25 +24,40 @@
 .pin:hover,.pin:focus-visible,.pin[aria-pressed=true] { outline:2px solid var(--blue); outline-offset:2px; z-index:2 }
 #strip button[aria-pressed="false"] { opacity:0.72 }
 #strip button:hover,#strip button:focus-visible { opacity:1 }
-.controls { gap:.4rem }
-.controls select { min-height:44px; border:1px solid var(--line); background:white; padding:.5rem; font:500 .875rem var(--sans); color:var(--blue); border-radius:6px }
-.controls select { flex:1; min-width:0 }
-#city { color:var(--blue); margin:1rem 0; font-size:clamp(2.3rem,4vw,4rem) }
+#city { text-align:center; color:var(--blue); margin:1rem 0; font-size:clamp(2.3rem,4vw,4rem) }
 #feature { width:100%; cursor:zoom-in; display:block }
 #featured { width:100%; display:block; height:clamp(300px,62svh,760px); object-fit:contain; background:transparent }
-.photo-line { padding:.7rem 0 }
-#strip { display:flex; gap:.55rem; padding:.35rem; overflow:auto }
+.photo-line { justify-content:center; padding:.7rem 0 }
+#caption { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#count { flex:none; }
+#strip { display:flex; justify-content:safe center; gap:.55rem; padding:.35rem; overflow:auto }
 #strip button { width:clamp(56px,5vw,76px); height:clamp(60px,5.5vw,82px); flex:none; border-radius:3px }
 #lightbox { max-width:none; max-height:none; width:100%; height:100dvh; border:0; padding:0; background:#091223f5; cursor:zoom-out }
 #lightbox[open] { display:grid; place-items:center }
-#close { position:absolute; top:1rem; right:1rem; min-width:70px }
+#close { position:absolute; top:1rem; right:1rem }
 #large { max-width:96vw; max-height:87dvh; cursor:default }
-@media(max-width:760px){
-.explorer { grid-template-columns:minmax(0,1fr); gap:0.75rem; padding:0.75rem 0 3rem }
-.sphere { width:min(68%,24svh,215px) }
-.hint { margin:0.2rem 0 0.5rem }
-.hint,.atlas-top { font-size:.69rem }
-#city { margin:.6rem 0 }
-#featured { height:clamp(265px,49svh,560px) }
+@media (max-width:760px) {
+    .atlas { height:100dvh; min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+    .atlas-top { flex:none; padding:0.55rem 0; }
+    .explorer {
+        flex:1; min-height:0; align-items:stretch; padding:0.45rem 0 max(0.35rem, env(safe-area-inset-bottom));
+        grid-template-columns:minmax(0, 1fr); grid-template-rows:minmax(0, 1fr) auto; gap:0.4rem;
+    }
+    .collection { grid-column:1; grid-row:1; min-height:0; display:grid; grid-template-rows:auto minmax(0, 1fr) auto auto; }
+    #city { font-size:clamp(1.25rem, 5vw, 1.65rem); margin:0 0 0.35rem; }
+    #feature { min-height:0; }
+    #featured { height:100%; }
+    .photo-line { padding:0.2rem 0; gap:0.5rem; }
+    #strip button { width:42px; height:44px; }
+    .globe-panel {
+        grid-column:1; grid-row:2; border-top:1px solid var(--line); padding-top:0.2rem;
+        display:flex; flex-direction:row-reverse; align-items:center; justify-content:center; gap:0.5rem;
+    }
+    .atlas .globe-toggle { display:inline-flex; }
+    .globe-panel .sphere { width:clamp(46px, 10dvh, 78px); flex:none; margin:0; }
+    .globe-panel .hint { display:none; }
+    .globe-panel .pin { display:none; }
+    .globe-panel.is-expanded .sphere { width:min(29dvh, 230px, 52vw); }
+    .globe-panel.is-expanded .pin:not([hidden]) { display:block; }
 }
 #strip[hidden],.pin[hidden] { display:none }

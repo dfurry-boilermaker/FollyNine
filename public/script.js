@@ -175,8 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    document.getElementById('previousPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1));
-    document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
 
     photoDialog.addEventListener('touchstart', event => {
         swipeStart = null;
