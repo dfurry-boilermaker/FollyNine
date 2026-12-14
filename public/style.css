@@ -351,6 +351,10 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     .nav-full { display: none; }
     .nav-short { display: inline; }
     .site-nav a, .about-button { padding: 0.35rem clamp(0.15rem, 0.85vw, 0.45rem); font-size: clamp(0.6875rem, 2.55vw, 0.8125rem); white-space: nowrap; }
+    .about-button, .about-button:hover { background: transparent; }
+    .about-button { position: relative; isolation: isolate; }
+    .about-button::before { content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: inherit; background: var(--blue); }
+    .about-button:hover::before { background: #244f91; }
     .image-grid, .image-grid-two, .image-grid-three, .image-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .section-header { padding: 1rem; }
 }
