@@ -355,8 +355,6 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     .image-container:hover { transform: none; }
 }
 
-.about-story-short { display: none; }
-
 @media (max-width: 768px) {
     dialog.about-popup { padding: 0.625rem; }
     .about-content { padding: clamp(0.75rem, 4vw, 1.25rem); font-size: 0.9375rem; line-height: 1.45; }
@@ -364,6 +362,4 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     .about-content h2 { margin: 0.65rem 0; font-size: 1.25rem; }
     .about-content p { margin: 0.55rem 0; }
     .dictionary-definition { margin-bottom: 0.6rem; padding-bottom: 0.35rem; }
-    .about-story-full { display: none; }
-    .about-story-short { display: block; }
 }
