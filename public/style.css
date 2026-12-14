@@ -483,54 +483,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     font-weight: 600;
 }
 .experience-degree { margin: 0.75rem 0 0; }
-.experience-split {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-}
-.experience-certs {
-    list-style: none;
-    margin: 0.85rem 0 0;
-    padding: 0;
-}
-.experience-certs li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--line);
-}
-.experience-certs li span { min-width: 0; }
-.experience-certs time {
-    flex: none;
-    color: var(--blue);
-    font-family: var(--mono);
-    font-size: var(--font-meta);
-}
-.skill-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    margin: 0.9rem 0 0;
-}
-.skill-groups div {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 0.35rem 1rem;
-    align-items: baseline;
-    min-width: 0;
-}
-.skill-groups dt {
-    margin: 0;
-    color: var(--blue);
-    font-family: var(--mono);
-    font-size: var(--font-meta);
-    font-weight: 500;
-    line-height: var(--leading-ui);
-}
-.skill-groups dd { margin: 0; min-width: 0; }
-
+.experience-education { margin-left: calc(12.5rem + 1.15rem + 1.35rem); }
 .experience-highlights li::marker { color: var(--blue); }
 
 @media (max-width: 768px) {
@@ -558,6 +511,5 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         background: transparent;
         padding-top: 0.35rem;
     }
-    .experience-split,
-    .skill-groups div { grid-template-columns: minmax(0, 1fr); }
+    .experience-education { margin-left: 0; }
 }
