@@ -18,9 +18,9 @@
     </section>
     <section class="collection">
         <div class="controls">
-            <button id="prev" aria-label="Previous city">←</button>
+            <button class="photo-control" id="prev" aria-label="Previous city">←</button>
             <select id="cities" aria-label="Choose a city"></select>
-            <button id="next" aria-label="Next city">→</button>
+            <button class="photo-control" id="next" aria-label="Next city">→</button>
         </div>
         <h1 id="city" aria-live="polite"></h1>
         <button id="feature" aria-label="Open photo fullscreen"><img id="featured" alt=""></button>
@@ -29,7 +29,7 @@
     </section>
 </main>
 <dialog id="lightbox" aria-label="Full size photo">
-    <button id="close">Close</button>
+    <button class="photo-control photo-control-close" id="close"><span aria-hidden="true">×</span> Close</button>
     <img id="large" alt="">
 </dialog>
 </body></html>

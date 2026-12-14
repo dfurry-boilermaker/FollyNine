@@ -46,12 +46,12 @@
     <header class="site-header">
         <div class="site-header-inner">
             <a href="/" class="title-button">
-                <img src="images/FollyNineLogo.webp" alt="Folly Nine" class="site-logo" width="991" height="354">
+                <img src="images/folly-nine-blue.png" alt="Folly Nine" class="site-logo" width="991" height="354">
             </a>
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="#software">Software Engineering</a>
-                <a href="#photography">Photography</a>
-                <a href="#trading">Trading</a>
+                <a href="#software"><span class="nav-full">Software Engineering</span><span class="nav-short">Software</span></a>
+                <a href="#photography"><span class="nav-full">Photography</span><span class="nav-short">Photos</span></a>
+                <a href="#trading"><span class="nav-full">Trading</span><span class="nav-short">Markets</span></a>
                 <button type="button" class="about-button" aria-haspopup="dialog" aria-controls="aboutPopup">About</button>
             </nav>
         </div>
@@ -346,10 +346,12 @@
 <dialog class="fullscreen-container" id="photoViewer" aria-labelledby="viewerCaption">
         <div class="fullscreen-image-container">
             <div class="viewer-toolbar">
-                <button type="button" class="dialog-button" id="previousPhoto" aria-label="Previous photo">Previous</button>
-                <p class="viewer-counter" id="viewerCounter" aria-live="polite"></p>
-                <button type="button" class="dialog-button" id="nextPhoto" aria-label="Next photo">Next</button>
-                <button type="button" class="dialog-button" data-close-dialog autofocus>Close</button>
+                <div class="viewer-navigation" role="group" aria-label="Photo navigation">
+                    <button type="button" class="photo-control" id="previousPhoto" aria-label="Previous photo">←</button>
+                    <p class="viewer-counter" id="viewerCounter" aria-live="polite"></p>
+                    <button type="button" class="photo-control" id="nextPhoto" aria-label="Next photo">→</button>
+                </div>
+                <button type="button" class="photo-control photo-control-close" data-close-dialog autofocus><span aria-hidden="true">×</span> Close</button>
             </div>
             <img id="viewerImage" alt="">
             <p class="viewer-caption" id="viewerCaption" aria-live="polite"></p>
