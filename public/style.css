@@ -345,12 +345,12 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         text-wrap: balance;
     }
     .intro-figure { max-width: 600px; }
-    .site-header-inner { width: calc(100% - 20px); gap: 0.25rem; padding: 0.375rem 0; }
-    .site-logo { width: clamp(58px, 20vw, 90px); }
-    .site-nav { flex-wrap: nowrap; gap: 0.125rem; }
+    .site-header-inner { width: calc(100% - 20px); gap: 0.35rem; padding: 0.375rem 0; min-width: 0; }
+    .site-logo { width: clamp(48px, 14vw, 72px); }
+    .site-nav { flex-wrap: nowrap; gap: 0; min-width: 0; }
     .nav-full { display: none; }
     .nav-short { display: inline; }
-    .site-nav a, .about-button { padding: 0.35rem clamp(0.25rem, 1vw, 0.6rem); font-size: 0.8125rem; white-space: nowrap; }
+    .site-nav a, .about-button { padding: 0.35rem clamp(0.15rem, 0.85vw, 0.45rem); font-size: clamp(0.6875rem, 2.55vw, 0.8125rem); white-space: nowrap; }
     .image-grid, .image-grid-two, .image-grid-three, .image-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .section-header { padding: 1rem; }
 }
@@ -367,4 +367,193 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     .about-content h2 { margin: 0.65rem 0; font-size: 1.25rem; }
     .about-content p { margin: 0.55rem 0; }
     .dictionary-definition { margin-bottom: 0.6rem; padding-bottom: 0.35rem; }
+}
+
+.experience {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    min-width: 0;
+}
+.experience h2 { margin: 0; color: var(--blue); }
+.experience h3,
+.experience h4 {
+    margin: 0;
+    color: var(--blue);
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: var(--leading-heading);
+}
+.experience h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+.experience h4 { font-size: clamp(1.125rem, 1.7vw, 1.35rem); }
+
+.experience-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.experience-entry {
+    --marker: calc(clamp(1rem, 3vw, 1.35rem) + 0.58 * clamp(1.35rem, 2.2vw, 1.75rem));
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    column-gap: 1.15rem;
+    align-items: start;
+    min-width: 0;
+}
+.experience-dates {
+    margin: 0;
+    padding-top: clamp(1rem, 3vw, 1.35rem);
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: var(--font-meta);
+    line-height: 1.45;
+    text-align: right;
+}
+.experience-track {
+    position: relative;
+    min-width: 0;
+    padding-left: 1.35rem;
+}
+.experience-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--marker);
+    bottom: -1.25rem;
+    width: 2px;
+    background: var(--line);
+}
+.experience-entry:not(:first-child) .experience-track::before { top: 0; }
+.experience-entry:last-child .experience-track::before {
+    top: 0;
+    bottom: auto;
+    height: var(--marker);
+}
+.experience-track::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: calc(var(--marker) - 6px);
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+}
+.experience-card,
+.experience-panel {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.35rem);
+    border: 1px solid var(--line);
+    background: #f6f9ff;
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+.experience-org,
+.experience-role-dates {
+    margin: 0.35rem 0 0;
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: var(--font-meta);
+    line-height: var(--leading-ui);
+}
+.experience-role + .experience-role {
+    margin-top: 1.15rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+}
+.experience-summary { margin: 0.8rem 0 0; }
+.experience-highlights {
+    margin: 0.8rem 0 0;
+    padding-left: 1.15rem;
+}
+.experience-highlights li + li { margin-top: 0.55rem; }
+.experience-highlights strong { font-weight: 600; }
+.experience-school {
+    margin: 0.85rem 0 0;
+    font-weight: 600;
+}
+.experience-degree { margin: 0.75rem 0 0; }
+.experience-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.experience-certs {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+}
+.experience-certs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+}
+.experience-certs li span { min-width: 0; }
+.experience-certs time {
+    flex: none;
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: var(--font-meta);
+}
+.skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0.9rem 0 0;
+}
+.skill-groups div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    min-width: 0;
+}
+.skill-groups dt {
+    margin: 0;
+    color: var(--blue);
+    font-family: var(--mono);
+    font-size: var(--font-meta);
+    font-weight: 500;
+    line-height: var(--leading-ui);
+}
+.skill-groups dd { margin: 0; min-width: 0; }
+
+.experience-highlights li::marker { color: var(--blue); }
+
+@media (max-width: 768px) {
+    .experience-entry {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+        border: 1px solid var(--line);
+        background: #f6f9ff;
+    }
+    .experience-dates {
+        align-self: stretch;
+        width: auto;
+        padding: 0.85rem clamp(1rem, 3vw, 1.35rem) 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+    }
+    .experience-track { padding-left: 0; }
+    .experience-track::before,
+    .experience-track::after { content: none; }
+    .experience-card {
+        border: 0;
+        background: transparent;
+        padding-top: 0.35rem;
+    }
+    .experience-split,
+    .skill-groups div { grid-template-columns: minmax(0, 1fr); }
 }
