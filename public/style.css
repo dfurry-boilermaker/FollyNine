@@ -374,6 +374,8 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 }
 
 .experience {
+    --employer-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    --marker: calc(var(--experience-padding) + 1px + 0.575 * var(--employer-size));
     --timeline-track: 1.35rem;
     --experience-padding: clamp(1rem, 3vw, 1.35rem);
     display: flex;
@@ -392,7 +394,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     letter-spacing: -0.025em;
     line-height: var(--leading-heading);
 }
-.experience h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+.experience h3 { font-size: var(--employer-size); }
 .experience h4, .experience h5 { font-size: clamp(1.125rem, 1.7vw, 1.35rem); }
 
 .experience-timeline {
@@ -404,7 +406,6 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     gap: 1.25rem;
 }
 .experience-entry {
-    --marker: calc(clamp(1rem, 3vw, 1.35rem) + 0.58 * clamp(1.35rem, 2.2vw, 1.75rem));
     min-width: 0;
 }
 .experience-track {
@@ -412,20 +413,17 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     min-width: 0;
     padding-left: var(--timeline-track);
 }
-.experience-track::before {
+.experience > .experience-timeline {
+    --date-column: 0px;
+    position: relative;
+    padding-left: var(--date-column);
+}
+.experience > .experience-timeline::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: var(--marker);
-    bottom: -1.25rem;
+    inset: var(--marker) auto 0 var(--date-column);
     width: 2px;
     background: var(--line);
-}
-.experience-entry:not(:first-child) > .experience-track::before { top: 0; }
-.experience-entry:last-child > .experience-track::before {
-    top: 0;
-    bottom: auto;
-    height: var(--marker);
 }
 .experience-track::after {
     content: "";
@@ -442,7 +440,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 .experience-card,
 .experience-panel {
     min-width: 0;
-    padding: clamp(1rem, 3vw, 1.35rem);
+    padding: var(--experience-padding);
     border: 1px solid var(--line);
     background: #f6f9ff;
     color: var(--ink);
@@ -471,111 +469,72 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 .experience-highlights li + li { margin-top: 0.55rem; }
 .experience-highlights strong { font-weight: 600; }
 .experience-degree { margin: 0.75rem 0 0; }
-.education-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.experience-dates { margin: 0 0 0.35rem; }
+@media (min-width: 769px) {
+    .experience > .experience-timeline { --date-column: 12rem; }
+    .experience-dates {
+        position: absolute;
+        right: calc(100% + var(--timeline-track));
+        top: var(--marker);
+        transform: translateY(-50%);
+        margin: 0;
+        white-space: nowrap;
+    }
+    .education-heading > .experience-dates {
+        right: calc(100% + var(--timeline-track) + 1px);
+        top: calc(var(--marker) - 1px);
+    }
+}
+.experience .experience-employer { font-size: var(--employer-size); }
+.experience-position { margin: 0.8rem 0 0; color: var(--blue); font: 400 clamp(1.125rem, 1.7vw, 1.35rem)/var(--leading-heading) var(--serif); }
 .experience .education-roles-title { margin-top: 1.4rem; }
 .education-roles { margin-top: 0.7rem; }
 .experience-education > .experience-panel { border-color: transparent; background: transparent; }
 .experience-highlights li::marker { color: var(--blue); }
 
-@media (min-width: 769px) {
-    .experience-education > .experience-panel {
-        --panel-inset: calc(var(--experience-padding) + 1px);
-        position: relative;
-    }
-    .experience-education > .experience-panel::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 -1px;
-        width: 2px;
-        background: var(--line);
-    }
-    .education-heading::before {
-        content: "";
-        position: absolute;
-        left: -6px;
-        top: calc(var(--experience-padding) + 0.58 * clamp(1.35rem, 2.2vw, 1.75rem) - 6px);
-        width: 12px;
-        height: 12px;
-        box-sizing: border-box;
-        border: 2px solid var(--blue);
-        border-radius: 50%;
-        background: var(--paper);
-    }
-    .education-heading,
-    .experience-education .experience-degree,
-    .experience .education-roles-title { margin-left: var(--timeline-track); }
-    .education-roles { margin-inline: calc(-1 * var(--panel-inset)); }
-    .education-roles .experience-track::before { content: none; }
-    .education-roles .experience-entry:last-child > .experience-track::before {
-        content: "";
-        top: var(--marker);
-        bottom: calc(-1 * var(--panel-inset));
-        height: auto;
-        background: var(--paper);
-    }
+.experience-education > .experience-panel {
+    --panel-inset: calc(var(--experience-padding) + 1px);
+    position: relative;
 }
+.education-heading::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: calc(var(--marker) - 7px);
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+}
+.education-heading,
+.experience-education .experience-degree,
+.experience .education-roles-title { margin-left: var(--timeline-track); }
+.education-roles { margin-inline: calc(-1 * var(--panel-inset)); }
+/* Stop the continuous line at the final internship marker. */
+.education-roles .experience-entry:last-child > .experience-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 2px;
+    top: var(--marker);
+    bottom: calc(-1 * var(--panel-inset));
+    background: var(--paper);
+}
+
+.experience-heading + .experience-role { margin-top: 0.8rem; }
+.experience-position { letter-spacing: -0.025em; }
+.experience-dates time, .experience-role-dates time { white-space: nowrap; }
 
 @media (max-width: 768px) {
-    .experience-entry {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        align-items: stretch;
-        border: 1px solid var(--line);
-        background: #f6f9ff;
+    .experience {
+        --timeline-track: 1rem;
+        --marker: calc(var(--experience-padding) + 1px + 0.5 * var(--font-meta) * var(--leading-ui));
+        --experience-padding: 0.875rem;
     }
-    .experience-track { padding-left: 0; }
-    .experience-track::before,
-    .experience-track::after { content: none; }
-    .experience-card {
-        border: 0;
-        background: transparent;
-    }
-    .experience > .experience-timeline {
-        position: relative;
-        padding-left: 1.15rem;
-        gap: 1.35rem;
-    }
-    .experience > .experience-timeline::before {
-        content: "";
-        position: absolute;
-        inset: 1.15rem auto 0 5px;
-        width: 2px;
-        background: color-mix(in srgb, var(--blue) 38%, var(--paper));
-    }
-    .experience-entry, .experience-education { position: relative; }
-    .experience-education > .experience-panel { padding: 0; border: 0; }
-    .experience-entry::before, .experience-education::before {
-        content: "";
-        position: absolute;
-        top: 0.85rem;
-        left: calc(-1.15rem - 1px);
-        width: 12px;
-        height: 12px;
-        box-sizing: border-box;
-        border: 2px solid var(--blue);
-        border-radius: 50%;
-        background: var(--paper);
-    }
-    .experience-education::before { top: 0.25rem; left: -1.15rem; }
-    .education-roles .experience-entry::before {
-        transform: translate(1px, 1px);
-        width: 10px;
-        height: 10px;
-        background: var(--blue);
-    }
-    .education-roles .experience-entry:last-child::after {
-        content: "";
-        position: absolute;
-        top: calc(0.85rem + 6px);
-        bottom: -1px;
-        left: calc(4px - 1.15rem);
-        width: 2px;
-        background: var(--paper);
-    }
-    .education-roles .experience-entry::before { z-index: 1; }
-    .education-roles .experience-card { background: transparent; }
+    .experience-timeline { gap: 1rem; }
+    .experience-highlights { padding-left: 1rem; }
 }
-
 footer .globe-hint { margin-top: 0.6rem; color: var(--blue); }
 .globe-hint a { text-underline-offset: 0.2em; }
