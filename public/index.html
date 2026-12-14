@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Folly Nine | Photography, Software Engineering &amp; Trading</title>
+    <title>Daniel Furry | Folly Nine</title>
     <meta name="description" content="Photography, software engineering, and trading by Daniel Furry. Explore original photos and the story behind Folly Nine.">
     <meta name="author" content="Daniel Furry">
     <link rel="canonical" href="https://follynine.com/">
@@ -22,7 +22,6 @@
     <meta name="twitter:image" content="https://follynine.com/images/F9.jpeg">
     <meta name="twitter:image:alt" content="F9 keyboard key">
     <link rel="stylesheet" href="style.css">
-    <script src="speckles.js" defer></script>
     <script src="scroll.js" defer></script>
     <script src="script.js" defer></script>
     
@@ -61,7 +60,20 @@
     <div class="content-wrapper">
         <main id="main-content" class="main-page-wrapper" tabindex="-1">
 
-            <div class="image-grid">
+            <header class="personal-intro">
+                <div class="intro-copy">
+                    <p class="intro-label">Folly Nine · Personal site</p>
+                    <h1>Daniel Furry</h1>
+                    <p>I build software, take photos, and study the markets.</p>
+                    <a class="intro-link" href="#photo-gallery">Explore my photography <span aria-hidden="true">↓</span></a>
+                </div>
+                <figure class="intro-figure">
+                    <img class="intro-photo" src="/images/dogs-dither.png" width="420" height="280" alt="Two dogs tugging on the same stick" fetchpriority="high">
+                    <figcaption>Tug of war</figcaption>
+                </figure>
+            </header>
+
+            <div class="image-grid" id="photo-gallery">
                 <button type="button" class="image-container" aria-label="View Fred Again.." aria-haspopup="dialog" aria-controls="photoViewer">
                     <img src="/images/previews/1-480.webp"
                          srcset="/images/previews/1-480.webp 480w, /images/previews/1-960.webp 960w"

@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const dialog of [aboutDialog, photoDialog]) {
         dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
-            if (event.target === dialog) dialog.close();
+            if (dialog === aboutDialog && event.target === dialog) dialog.close();
         });
         dialog.addEventListener('close', () => {
             document.body.classList.remove('popup-active');
@@ -90,6 +90,30 @@ document.addEventListener('DOMContentLoaded', () => {
             openingControl = null;
         });
     }
+
+    function isPhotoBackdrop(event) {
+        if (event.target === photoDialog ||
+            event.target.matches('.fullscreen-image-container, .viewer-toolbar')) return true;
+        if (event.target !== viewerImage || !viewerImage.naturalWidth || !viewerImage.naturalHeight) return false;
+
+        // The image element fills its row, but object-fit centers the visible photo inside it.
+        const bounds = viewerImage.getBoundingClientRect();
+        const scale = Math.min(bounds.width / viewerImage.naturalWidth, bounds.height / viewerImage.naturalHeight);
+        const photoWidth = viewerImage.naturalWidth * scale;
+        const photoHeight = viewerImage.naturalHeight * scale;
+        return Math.abs(event.clientX - (bounds.left + bounds.width / 2)) > photoWidth / 2 ||
+            Math.abs(event.clientY - (bounds.top + bounds.height / 2)) > photoHeight / 2;
+    }
+
+    let pointerStartedOnBackdrop = false;
+    photoDialog.addEventListener('pointerdown', event => {
+        pointerStartedOnBackdrop = event.isPrimary && event.button === 0 && isPhotoBackdrop(event);
+    });
+    photoDialog.addEventListener('pointercancel', () => { pointerStartedOnBackdrop = false; });
+    photoDialog.addEventListener('click', event => {
+        if (event.detail > 0 && pointerStartedOnBackdrop && isPhotoBackdrop(event)) photoDialog.close();
+        pointerStartedOnBackdrop = false;
+    });
 
     aboutButton.addEventListener('click', () => openDialog(aboutDialog, aboutButton));
 
