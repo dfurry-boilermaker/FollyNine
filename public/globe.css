@@ -1,0 +1,46 @@
+.atlas-top,.controls,.photo-line,.explorer { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.intro-copy { container-type: inline-size; }
+.intro-name { display: flex; align-items: center; gap: 3%; }
+.intro-name h1 { font-size: min(16cqi, 5.5rem); }
+.atlas-entry { display: block; flex: 0 0 clamp(44px, 16cqi, 88px); border-radius: 50%; }
+.atlas-entry:hover, .atlas-entry:focus-visible { box-shadow: 0 0 0 2px var(--line); }
+.earth { display:block; width:100%; aspect-ratio:1; height:auto }
+.atlas { background:linear-gradient(125deg,#edf5ff,white 65%); min-height:100dvh }
+.atlas-top,.explorer { width:min(94%,1400px); margin:auto }
+.atlas-top,.hint,.photo-line { font:var(--font-meta)/1.5 var(--mono); color:var(--blue) }
+.atlas-top { border-bottom:1px solid var(--line); padding:1.25rem 0 }
+.atlas-top a { text-decoration:none }
+.explorer { padding:2rem 0; min-height:calc(100svh - 70px); gap:5% }
+.explorer section { min-width:0 }
+.explorer section:first-child { width:58% }
+.sphere { position:relative; width:min(100%,76vh); margin:auto; touch-action:none; cursor:grab; user-select:none }
+.sphere:active { cursor:grabbing }
+.hint { text-align:center }
+.atlas button { padding:0; cursor:pointer; color:inherit; background:none; border:none }
+.atlas .pin { position:absolute; transform:translate(-50%,-50%); width:clamp(36px,4vw,54px); aspect-ratio:1; border:3px solid white; box-shadow:0 3px 10px #102f6050; border-radius:50%; background:white }
+.pin img,#strip img { width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block; pointer-events:none }
+.pin:hover,.pin:focus-visible,.pin[aria-pressed=true],#strip [aria-pressed=true] { outline:2px solid var(--blue); outline-offset:2px; z-index:2 }
+.collection { width:37% }
+.controls { gap:.4rem }
+.controls select,.controls button,.atlas #close { min-height:44px; border:1px solid var(--line); background:white; padding:.5rem; font:500 .875rem var(--sans); color:var(--blue); border-radius:6px }
+.controls button { min-width:44px }
+.controls select { flex:1; min-width:0 }
+#city { color:var(--blue); margin:1rem 0; font-size:clamp(2.3rem,4vw,4rem) }
+#feature { width:100%; cursor:zoom-in; display:block }
+#featured { width:100%; display:block; height:clamp(230px,42vh,530px); object-fit:contain; background:#eaf1fa }
+.photo-line { padding:.7rem 0 }
+#strip { display:flex; gap:.55rem; padding:.35rem; overflow:auto }
+#strip button { width:52px; height:58px; flex:none; border-radius:3px }
+#lightbox { max-width:none; max-height:none; width:100%; height:100dvh; border:0; padding:0; background:#091223f5; cursor:zoom-out }
+#lightbox[open] { display:grid; place-items:center }
+#close { position:absolute; top:1rem; right:1rem; min-width:70px }
+#large { max-width:96vw; max-height:87dvh; cursor:default }
+@media(max-width:760px){
+.explorer { display:block; padding:1rem 0 3rem }
+.explorer section:first-child,.collection { width:100% }
+.sphere { width:min(100%,46svh) }
+.hint,.atlas-top { font-size:.69rem }
+#city { margin:.6rem 0 }
+#featured { height:36svh }
+}
+#strip[hidden],.pin[hidden] { display:none }

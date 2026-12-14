@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo globe · Daniel Furry</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="globe.css">
+<script src="atlas-data.js" defer></script>
+<script src="globe.js" defer></script>
+</head>
+<body class="atlas">
+<header class="atlas-top"><a href="index.html">← Folly Nine</a><span>Daniel Furry · 21 photos</span></header>
+<main class="explorer">
+    <section aria-label="Interactive globe">
+        <div class="sphere"><canvas class="earth" aria-hidden="true"></canvas></div>
+        <p class="hint">Drag to rotate · Select a photo to visit a city</p>
+    </section>
+    <section class="collection">
+        <div class="controls">
+            <button id="prev" aria-label="Previous city">←</button>
+            <select id="cities" aria-label="Choose a city"></select>
+            <button id="next" aria-label="Next city">→</button>
+        </div>
+        <h1 id="city" aria-live="polite"></h1>
+        <button id="feature" aria-label="Open photo fullscreen"><img id="featured" alt=""></button>
+        <div class="photo-line"><span id="caption"></span><span id="count"></span></div>
+        <div id="strip"></div>
+    </section>
+</main>
+<dialog id="lightbox" aria-label="Full size photo">
+    <button id="close">Close</button>
+    <img id="large" alt="">
+</dialog>
+</body></html>

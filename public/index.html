@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="style.css">
     <script src="scroll.js" defer></script>
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="globe.css">
+    <script src="atlas-data.js" defer></script>
+    <script src="globe.js" defer></script>
     
     <link rel="icon" type="image/png" href="/images/F9_icon.png">
     <link rel="shortcut icon" type="image/x-icon" href="/images/F9_icon.png">  
@@ -60,16 +63,20 @@
     <div class="content-wrapper">
         <main id="main-content" class="main-page-wrapper" tabindex="-1">
 
-            <header class="personal-intro">
+            <header class="personal-intro" id="intro">
                 <div class="intro-copy">
                     <p class="intro-label">Folly Nine · Personal site</p>
-                    <h1>Daniel Furry</h1>
-                    <p>I build software, take photos, and study the markets.</p>
-                    <a class="intro-link" href="#photo-gallery">Explore my photography <span aria-hidden="true">↓</span></a>
+                    <div class="intro-name">
+                        <h1>Daniel Furry</h1>
+                        <a class="atlas-entry" href="globe.html" aria-label="Explore photos on the globe">
+                            <canvas class="earth" aria-hidden="true"></canvas>
+                        </a>
+                    </div>
+                    <p>I am a New York based Engineer that builds software, takes photos, and studies the markets.</p>
                 </div>
                 <figure class="intro-figure">
-                    <img class="intro-photo" src="/images/dogs-dither.png" width="420" height="280" alt="Two dogs tugging on the same stick" fetchpriority="high">
-                    <figcaption>Tug of war</figcaption>
+                    <img class="intro-photo" src="/images/american-flag-hero.webp" width="1320" height="880" alt="American flag waving in front of an office building" fetchpriority="high">
+                    <figcaption>American flag</figcaption>
                 </figure>
             </header>
 
