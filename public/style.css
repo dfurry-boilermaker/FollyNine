@@ -374,8 +374,6 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 }
 
 .experience {
-    --timeline-dates: 12.5rem;
-    --timeline-gap: 1.15rem;
     --timeline-track: 1.35rem;
     --experience-padding: clamp(1rem, 3vw, 1.35rem);
     display: flex;
@@ -407,20 +405,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 }
 .experience-entry {
     --marker: calc(clamp(1rem, 3vw, 1.35rem) + 0.58 * clamp(1.35rem, 2.2vw, 1.75rem));
-    display: grid;
-    grid-template-columns: var(--timeline-dates) minmax(0, 1fr);
-    column-gap: var(--timeline-gap);
-    align-items: start;
     min-width: 0;
-}
-.experience-dates {
-    margin: 0;
-    padding-top: clamp(1rem, 3vw, 1.35rem);
-    color: var(--blue);
-    font-family: var(--mono);
-    font-size: var(--font-meta);
-    line-height: 1.45;
-    text-align: right;
 }
 .experience-track {
     position: relative;
@@ -464,6 +449,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     overflow-wrap: break-word;
 }
 .experience-org,
+.experience-dates,
 .experience-role-dates {
     margin: 0.35rem 0 0;
     color: var(--blue);
@@ -471,6 +457,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     font-size: var(--font-meta);
     line-height: var(--leading-ui);
 }
+.experience-dates, .experience-role-dates { font-weight: 600; }
 .experience-role + .experience-role {
     margin-top: 1.15rem;
     padding-top: 1.15rem;
@@ -493,27 +480,19 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 @media (min-width: 769px) {
     .experience-education > .experience-panel {
         --panel-inset: calc(var(--experience-padding) + 1px);
-        --rail-offset: calc(var(--timeline-dates) + var(--timeline-gap) - var(--panel-inset));
         position: relative;
     }
     .experience-education > .experience-panel::before {
         content: "";
         position: absolute;
-        inset: 0 auto 0 calc(var(--timeline-dates) + var(--timeline-gap) - 1px);
+        inset: 0 auto 0 -1px;
         width: 2px;
         background: var(--line);
-    }
-    .education-heading {
-        display: grid;
-        grid-template-columns: var(--timeline-dates) minmax(0, 1fr);
-        align-items: start;
-        gap: var(--timeline-gap);
-        margin-inline: calc(-1 * var(--panel-inset));
     }
     .education-heading::before {
         content: "";
         position: absolute;
-        left: calc(var(--timeline-dates) + var(--timeline-gap) - 6px);
+        left: -6px;
         top: calc(var(--experience-padding) + 0.58 * clamp(1.35rem, 2.2vw, 1.75rem) - 6px);
         width: 12px;
         height: 12px;
@@ -522,12 +501,9 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         border-radius: 50%;
         background: var(--paper);
     }
-    .education-heading > div { grid-column: 2; grid-row: 1; padding-left: calc(var(--timeline-track) + var(--experience-padding)); }
-    .education-heading > p { grid-column: 1; grid-row: 1; text-align: right; line-height: 1.45; }
+    .education-heading,
     .experience-education .experience-degree,
-    .experience .education-roles-title {
-        margin-left: calc(var(--rail-offset) + var(--timeline-track) + var(--experience-padding));
-    }
+    .experience .education-roles-title { margin-left: var(--timeline-track); }
     .education-roles { margin-inline: calc(-1 * var(--panel-inset)); }
     .education-roles .experience-track::before { content: none; }
     .education-roles .experience-entry:last-child > .experience-track::before {
@@ -548,21 +524,12 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         border: 1px solid var(--line);
         background: #f6f9ff;
     }
-    .experience-dates {
-        align-self: stretch;
-        width: auto;
-        padding: 0.85rem clamp(1rem, 3vw, 1.35rem) 0;
-        border: 0;
-        background: transparent;
-        text-align: left;
-    }
     .experience-track { padding-left: 0; }
     .experience-track::before,
     .experience-track::after { content: none; }
     .experience-card {
         border: 0;
         background: transparent;
-        padding-top: 0.35rem;
     }
     .experience > .experience-timeline {
         position: relative;
