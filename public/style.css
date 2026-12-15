@@ -511,38 +511,13 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         border-radius: 50%;
         background: var(--paper);
     }
-    .education-heading > .experience-dates {
-        right: calc(100% + var(--timeline-track) + 1px);
-        top: calc(var(--marker) - 1px);
-    }
 }
 .experience .experience-employer { font-size: var(--employer-size); }
 .experience-position { margin: 0.8rem 0 0; color: var(--blue); font: 400 clamp(1.125rem, 1.7vw, 1.35rem)/var(--leading-heading) var(--serif); }
-.experience .education-roles-title { margin-top: 1.4rem; }
-.education-roles { margin-top: 0.7rem; }
-.experience-education > .experience-panel { border-color: transparent; background: transparent; }
+.experience-education .experience-panel { background: var(--paper); }
+.education-roles { margin-top: 1.25rem; }
 .experience-highlights li::marker { color: var(--blue); }
 
-.experience-education > .experience-panel {
-    --panel-inset: calc(var(--experience-padding) + 1px);
-    position: relative;
-}
-.education-heading::before {
-    content: "";
-    position: absolute;
-    left: -6px;
-    top: calc(var(--marker) - 7px);
-    width: 12px;
-    height: 12px;
-    box-sizing: border-box;
-    border: 2px solid var(--blue);
-    border-radius: 50%;
-    background: var(--paper);
-}
-.education-heading,
-.experience-education .experience-degree,
-.experience .education-roles-title { margin-left: var(--timeline-track); }
-.education-roles { margin-inline: calc(-1 * var(--panel-inset)); }
 /* Stop the continuous line at the final internship marker. */
 .education-roles .experience-entry:last-child > .experience-track::before {
     content: "";
@@ -550,7 +525,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     left: 0;
     width: 2px;
     top: var(--marker);
-    bottom: calc(-1 * var(--panel-inset));
+    bottom: 0;
     background: var(--paper);
 }
 
