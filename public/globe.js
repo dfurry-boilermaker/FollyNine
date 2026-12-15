@@ -23,6 +23,12 @@ SOFTWARE.
 
 */
 (() => {
+    const byline = document.getElementById('atlas-byline');
+    if (byline) {
+        const photoCount = new Set(locations.flatMap(({ photos }) => photos)).size;
+        byline.append(` · ${photoCount} ${photoCount === 1 ? 'photo' : 'photos'}`);
+    }
+
     const canvas = document.querySelector('.earth');
     const ctx = canvas.getContext('2d');
     const sphere = document.querySelector('.sphere');
