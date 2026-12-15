@@ -563,6 +563,9 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         --timeline-track: 1rem;
         --experience-padding: 0.875rem;
     }
+    /* Header links focus their destination section when jumping to it. */
+    .main-page-wrapper > section[tabindex="-1"]:focus { outline: none; }
+
     .experience-timeline { gap: 1rem; }
     .experience > .experience-timeline::before { background: #90add9; }
     .experience-heading, .education-heading { display: flex; flex-direction: column; }
