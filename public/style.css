@@ -470,19 +470,19 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 .experience-highlights strong { font-weight: 600; }
 .experience-degree { margin: 0.75rem 0 0; }
 .experience-dates { margin: 0 0 0.35rem; }
+:is(.experience-heading, .education-heading) > div,
+.experience-role-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+:is(.experience-heading, .education-heading, .experience-role-title) .experience-location {
+    margin: 0;
+    text-align: right;
+}
 @media (min-width: 769px) {
     .experience > .experience-timeline { --date-column: 12rem; }
-    :is(.experience-heading, .education-heading) > div,
-    .experience-role-title {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.5rem 1rem;
-    }
-    :is(.experience-heading, .education-heading, .experience-role-title) .experience-location {
-        margin: 0;
-        text-align: right;
-    }
     .experience-dates {
         position: absolute;
         right: calc(100% + var(--timeline-track));
@@ -566,12 +566,13 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     .experience-timeline { gap: 1rem; }
     .experience > .experience-timeline::before { background: #90add9; }
     .experience-heading, .education-heading { display: flex; flex-direction: column; }
-    .experience-heading > div, .education-heading > div { display: contents; }
-    .experience-heading .experience-employer, .education-heading h3 { order: -1; }
+    :is(.experience-heading, .education-heading) > div { order: -1; }
+    :is(.experience-heading, .education-heading) > div,
+    .experience-role-title { column-gap: 0.65rem; }
     .experience-heading:has(+ .experience-role) .experience-dates { display: none; }
     .experience-dates, .experience-role-dates { margin: 0.25rem 0 0; }
     .experience-location {
-        margin-top: 0.2rem;
+        max-width: 42%;
         font-family: var(--sans);
         color: #465c79;
     }
