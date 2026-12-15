@@ -480,6 +480,26 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
         margin: 0;
         white-space: nowrap;
     }
+    .experience-role-heading {
+        position: relative;
+    }
+    .experience-role-heading > .experience-role-date {
+        right: calc(100% + 2 * var(--timeline-track) + var(--experience-padding) + 1px);
+        top: 50%;
+    }
+    .experience-role-heading::before {
+        content: "";
+        position: absolute;
+        left: calc(-1 * (var(--timeline-track) + var(--experience-padding)) - 6px);
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        box-sizing: border-box;
+        border: 2px solid var(--blue);
+        border-radius: 50%;
+        background: var(--paper);
+    }
     .education-heading > .experience-dates {
         right: calc(100% + var(--timeline-track) + 1px);
         top: calc(var(--marker) - 1px);
