@@ -472,13 +472,14 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 .experience-dates { margin: 0 0 0.35rem; }
 @media (min-width: 769px) {
     .experience > .experience-timeline { --date-column: 12rem; }
-    :is(.experience-heading, .education-heading) > div {
+    :is(.experience-heading, .education-heading) > div,
+    .experience-role-title {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 0.5rem 1rem;
     }
-    :is(.experience-heading, .education-heading) .experience-location {
+    :is(.experience-heading, .education-heading, .experience-role-title) .experience-location {
         margin: 0;
         text-align: right;
     }
