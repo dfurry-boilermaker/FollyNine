@@ -527,7 +527,30 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
 .experience-position { letter-spacing: -0.025em; }
 .experience-dates time, .experience-role-dates time { white-space: nowrap; }
 
-.experience-toggle { display: none; }
+.experience-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font: 600 var(--font-ui)/var(--leading-ui) var(--sans);
+    cursor: pointer;
+}
+.experience-toggle::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+.experience-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.experience-toggle[aria-expanded="false"] + .experience-highlights { display: none; }
+.experience-toggle + .experience-highlights { margin-top: 0.15rem; }
+.experience-highlights { padding-left: 1rem; }
 
 @media (max-width: 768px) {
     .experience {
@@ -548,30 +571,7 @@ dialog.about-popup::backdrop, dialog.fullscreen-container::backdrop { background
     }
     .experience-role + .experience-role { margin-top: 0.5rem; padding-top: 0.875rem; }
     .experience-summary { margin-top: 0.6rem; }
-    .experience-toggle {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 44px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--blue);
-        font: 600 var(--font-ui)/var(--leading-ui) var(--sans);
-        cursor: pointer;
-    }
-    .experience-toggle::after {
-        content: "";
-        width: 0.45rem;
-        height: 0.45rem;
-        border: solid currentColor;
-        border-width: 0 1.5px 1.5px 0;
-        transform: translateY(-2px) rotate(45deg);
-    }
-    .experience-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
-    .experience-toggle[aria-expanded="false"] + .experience-highlights { display: none; }
-    .experience-toggle + .experience-highlights { margin-top: 0.15rem; }
-    .experience-highlights { padding-left: 1rem; }
+
 }
 footer .globe-hint { margin-top: 0.6rem; color: var(--blue); }
 .globe-hint a { text-underline-offset: 0.2em; }
